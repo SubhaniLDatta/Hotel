@@ -1,0 +1,901 @@
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Cookie&family=Poppins:wght@600&display=swap');
+
+:root {
+    --bg-text-shadow: 0 2px 4px rgb(13 0 77 / 8%), 0 3px 6px rgb(13 0 77 / 8%), 0 8px 16px rgb(13 0 77 / 8%);
+    --bg-box-shadow: 0px 0px 5px 2px rgba(0, 0, 0, 0.621);
+}
+*::-webkit-scrollbar{
+    width: .4rem;
+}
+*::-webkit-scrollbar-track{
+    background: rgb(6, 6, 44);
+}
+*::-webkit-scrollbar-thumb{
+    background: #0040ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    /* text-shadow: var(--bg-text-shadow); */
+}
+
+nav{
+    position: fixed;
+    height: 70px;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 200;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+nav .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 200px;
+}
+
+nav .logo .bluebirdlogo {
+    height: 50px;
+    width: auto;
+}
+
+nav .logo p {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2c3e50;
+    text-shadow: none;
+    margin: 0;
+    white-space: nowrap;
+}
+
+nav .nav-menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav .nav-menu li {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav .nav-menu li a {
+    text-decoration: none;
+    color: #2c3e50;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 8px 0;
+}
+
+nav .nav-menu li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #667eea;
+    transition: width 0.3s ease;
+}
+
+nav .nav-menu li a:hover {
+    color: #667eea;
+}
+
+nav .nav-menu li a:hover::after {
+    width: 100%;
+}
+
+nav .nav-logout {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 120px;
+}
+
+nav .nav-logout button {
+    padding: 8px 20px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    border-radius: 5px !important;
+}
+
+/* Mobile Responsive Navigation */
+@media(max-width: 1024px) {
+    nav {
+        padding: 0 30px;
+    }
+
+    nav .nav-menu {
+        gap: 20px;
+    }
+
+    nav .nav-menu li a {
+        font-size: 13px;
+    }
+}
+
+@media(max-width: 768px) {
+    nav {
+        height: 60px;
+        padding: 0 20px;
+        flex-wrap: wrap;
+    }
+
+    nav .logo {
+        min-width: 150px;
+        gap: 8px;
+    }
+
+    nav .logo .bluebirdlogo {
+        height: 40px;
+    }
+
+    nav .logo p {
+        font-size: 18px;
+    }
+
+    nav .nav-menu {
+        gap: 15px;
+        flex: 1;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 10px 0;
+        margin-top: 60px;
+        width: 100%;
+        background-color: rgba(255, 255, 255, 0.95);
+        border-top: 1px solid #e0e0e0;
+    }
+
+    nav .nav-menu::-webkit-scrollbar {
+        height: 4px;
+    }
+
+    nav .nav-menu::-webkit-scrollbar-thumb {
+        background: #667eea;
+        border-radius: 2px;
+    }
+
+    nav .nav-menu li a {
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    nav .nav-logout {
+        position: absolute;
+        right: 20px;
+        top: 8px;
+    }
+
+    nav .nav-logout button {
+        padding: 6px 14px !important;
+        font-size: 11px !important;
+    }
+}
+
+@media(max-width: 480px) {
+    nav {
+        padding: 0 15px;
+    }
+
+    nav .logo {
+        min-width: 120px;
+    }
+
+    nav .logo .bluebirdlogo {
+        height: 35px;
+    }
+
+    nav .logo p {
+        font-size: 16px;
+    }
+
+    nav .nav-menu {
+        gap: 10px;
+        margin-top: 60px;
+    }
+
+    nav .nav-menu li a {
+        font-size: 11px;
+    }
+
+    nav .nav-logout button {
+        padding: 5px 10px !important;
+        font-size: 10px !important;
+    }
+}
+
+#firstsection{
+    height: 100vh;
+    background-color: rgba(175, 175, 222, 0.511);
+    width: 100%;
+    /* z-index: 2000; */
+}
+
+#firstsection .carousel-inner{
+    width: 100%;
+    height: 100vh;
+    /* padding: 0 50px; */
+}
+#firstsection .carousel-inner::after{
+    content: "";
+    position: absolute;
+    height: 100vh;
+    width: 100%;
+    background-color: rgba(178, 170, 236, 0.533);
+}
+
+#firstsection .carousel-item{
+    overflow: hidden;
+}
+
+#firstsection .carousel-item img{
+    width: 100%;
+    height: 100vh;
+}
+
+
+#firstsection .welcomeline{
+    position: absolute; 
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+#firstsection .welcometag{
+    font-size: 110px;
+    font-weight: bold;
+    font-family: 'Cookie', cursive;
+    letter-spacing: 2px;
+    line-height: 100px;
+    padding: 5px;
+    /* text gradiant */
+    background: -webkit-linear-gradient(317deg, rgba(0, 60, 255, 0.81) 0%, rgb(255 0 123) 70%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* secondsection */
+
+#secondsection{
+    height: 100vh;
+}
+
+#secondsection img{
+    /* background-size: cover; */
+    height: 100vh;
+    width: 100%;
+    filter: blur(20px);
+    position: absolute;
+    /* -webkit-backdrop-filter: blur(30px);  */
+    z-index: -2;
+}
+
+.ourroom{
+    position: relative;
+    top: 90px;
+    height: 400px;
+    width: 100%;
+    /* background-color: #0040ff; */
+}
+
+.head{
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.roomselect{
+    display: flex;
+    height: 100%;
+    justify-content: space-evenly;
+}
+
+.roomselect .roombox{
+    height: 100%;
+    width: 300px;
+    background-color: rgb(8, 8, 48);
+    border-radius: 10px;
+    overflow: hidden;
+    /* margin: 0 20px; */
+}
+
+.hotelphoto{
+    height: 250px;
+    width: 100%;
+    background-color: aquamarine;
+    background-size: cover;
+}
+
+.h1{
+    background-image: url(../image/hotel1photo.webp);
+}
+.h2{
+    background-image: url(../image/hotel2photo.jpg);
+}
+.h3{
+    background-image: url(../image/hotel3photo.avif);
+}
+.h4{
+    background-image: url(../image/hotel4photo.jpg);
+}
+
+.roomdata{
+    text-align: center;
+}
+
+.roomdata h2{
+color: rgb(207, 211, 255);
+font-size: 30px;
+}
+
+.sevices{
+    display: flex;
+}
+
+.services i{
+    color:white;
+    margin: 7px;
+}
+
+.bookbtn{
+   margin: 10px;
+}
+
+/* roombookcss */
+
+#guestdetailpanel{
+    height: 100vh;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.558);
+    position: fixed;
+    z-index: 10000;
+}
+
+.logoutbtn{
+    height: 20px;
+    width: 200px;
+    background-color: rgba(216, 19, 19, 0.804);
+}
+
+#thirdsection{
+    height: 80vh;
+    width: 100%;
+    /* background-color: black; */
+}
+
+.facility{
+    height: 70%;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+}
+
+.facility .box{
+    height: 100%;
+    width: 310px;
+    border: 2px solid white;
+    background-color: #0040ff;
+}
+
+.facility .box h2{
+    text-align: center;
+    position: relative;
+    top: 80%;
+    color: white;
+    background-color: #0000005e;
+}
+
+.box:nth-child(1){
+    background-image: url(../image/swimingpool.jpg);
+    background-size: cover;
+}
+.box:nth-child(2){
+    background-image: url(../image/spa.jpg);
+    background-size: cover;
+}
+.box:nth-child(3){
+    background-image: url(../image/food.jpg);
+    background-size: cover;
+}
+.box:nth-child(4){
+    background-image: url(../image/gym.jpg);
+    background-size: cover;
+}
+.box:nth-child(5){
+    background-image: url(../image/heli.jpg);
+    background-size: cover
+}
+
+#contactus{
+    height: 70px;
+    width: 100%;
+    background-color: black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding:0 100px;
+}
+
+#contactus .social{
+    width: 200px;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+#contactus i{
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+#contactus .cityinfo{
+    color: white;
+    text-align: center;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+#contactus .cityinfo h4{
+    font-size: 28px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+    #contactus .cityinfo p{
+    font-size: 16px;
+    line-height: 1.6;
+    opacity: 0.95;
+}
+
+/* Attractions & Culture Showcase Section */
+
+#attractionssection {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+
+.attractions-title {
+    text-align: center;
+    font-size: 48px;
+    font-weight: 900;
+    margin-bottom: 15px;
+    color: #2c3e50;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.attractions-subtitle {
+    text-align: center;
+    font-size: 20px;
+    color: #555;
+    margin-bottom: 60px;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.attractions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.attraction-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.attraction-card:hover {
+    transform: translateY(-15px) rotateX(5deg);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.attraction-image {
+    width: 100%;
+    height: 280px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.attraction-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.3));
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+
+.attraction-card:hover .attraction-image::before {
+    opacity: 0.7;
+}
+
+/* Background images for each attraction */
+.ajanta-caves {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Ajanta_cave_painting.jpg/1280px-Ajanta_cave_painting.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.ellora-caves {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Kailasanatha_temple_Ellora.jpg/1280px-Kailasanatha_temple_Ellora.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.bibi-maqbara {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Bibi_Ka_Maqbara%2C_Aurangabad.jpg/1280px-Bibi_Ka_Maqbara%2C_Aurangabad.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.gates {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Aurangabad_gates.jpg/1280px-Aurangabad_gates.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.himroo {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Himroo_textile_weaving.jpg/1280px-Himroo_textile_weaving.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.panchakki {
+    background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Panchakki_water_mill.jpg/1280px-Panchakki_water_mill.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.daulatabad {
+    background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Daulatabad_Fort_main.jpg/1280px-Daulatabad_Fort_main.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.cuisine {
+    background: linear-gradient(135deg, #f5a962 0%, #d94534 100%);
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Biryani_serving.jpg/1280px-Biryani_serving.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.markets {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Indian_bazaar_market.jpg/1280px-Indian_bazaar_market.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.attraction-info {
+    padding: 30px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.attraction-info h3 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    transition: color 0.3s;
+}
+
+.attraction-card:hover .attraction-info h3 {
+    color: #667eea;
+}
+
+.attraction-info .period {
+    font-size: 14px;
+    color: #764ba2;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.attraction-info .description {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #666;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.tag {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    transition: all 0.3s;
+}
+
+.attraction-card:hover .tag {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    transform: scale(1.05);
+}
+
+/* Responsive Design for Attractions */
+@media(max-width: 768px) {
+    .attractions-title {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .attractions-subtitle {
+        font-size: 16px;
+        margin-bottom: 40px;
+    }
+
+    .attractions-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .attraction-image {
+        height: 220px;
+    }
+
+    .attraction-info {
+        padding: 20px;
+    }
+
+    .attraction-info h3 {
+        font-size: 22px;
+    }
+
+    .attraction-info .description {
+        font-size: 14px;
+    }
+}
+
+/* Hostels Section Styles */
+
+#hostelsection {
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+#hostelsection .head {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 42px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.hostel-intro {
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 40px;
+    opacity: 0.95;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hostels-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hostel-card {
+    background: white;
+    color: #333;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.hostel-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+}
+
+.hostel-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #667eea;
+    color: white;
+    padding: 6px 15px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.hostel-card h3 {
+    font-size: 24px;
+    margin: 15px 0;
+    color: #667eea;
+    font-weight: bold;
+}
+
+.hostel-card .location {
+    color: #764ba2;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hostel-card .description {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.hostel-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.hostel-features .feature {
+    background: #f0f0f0;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #667eea;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+}
+
+.hostel-card .contact {
+    font-weight: bold;
+    color: #764ba2;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* responsive stuff */@media(max-width: 30rem){
+    nav{
+        justify-content: center;
+        position: relative;
+        background-color: #96a8f88c;
+    }
+    nav ul{
+        display: none;
+    }
+    #firstsection{
+        height: 50vh;
+        text-align: center;
+    }
+    #firstsection .carousel-inner{
+        height: 50vh;
+    }
+    #firstsection .carousel-inner::after{
+        height: 50vh;
+    }
+    #firstsection .carousel-item img{
+        height: 50vh;
+    }
+    #firstsection .welcomeline{
+        height: 50vh;
+        
+    }
+    #firstsection .welcometag{
+        text-align: center;
+        font-size: 50px;
+        line-height: 60px;
+    }
+    #secondsection{
+        height: auto;
+    }
+    #secondsection{
+        height: 240vh;
+    }
+    #secondsection img{
+        display: none;
+    }
+    .ourroom{
+        top: 30px;
+        height: auto;
+    }
+    .roomselect{
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    .roomselect .roombox{
+        width: 75%;
+    }
+
+
+    #thirdsection{
+        height: 100vh;
+    }
+    .facility{
+        height: 70%;
+        flex-wrap: wrap;
+    }
+    .facility .box{
+        margin: 0;
+        padding: 0;
+        height: 55%;
+        width: 50%; 
+    }
+
+    .facility .box h2{
+        font-size: 18px;
+        flex-wrap: wrap;
+    }
+    
+    .box:nth-child(5){
+        display: none;
+    }
+
+    #contactus{
+        padding: 0 30px;
+    }
+}
